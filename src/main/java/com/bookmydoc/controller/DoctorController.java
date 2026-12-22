@@ -2,13 +2,17 @@ package com.bookmydoc.controller;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bookmydoc.dto.DoctorRequestDTO;
 import com.bookmydoc.dto.DoctorResponseDTO;
 import com.bookmydoc.exception.ErrorResponse;
 import com.bookmydoc.service.DoctorService;
@@ -20,6 +24,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/doctors")
@@ -56,5 +61,19 @@ public class DoctorController {
     })
     public ResponseEntity<DoctorResponseDTO> getDoctorById(@PathVariable Long id) {
         return ResponseEntity.ok(doctorService.getDoctorById(id));
+    }
+
+    @PostMapping
+    @Operation(
+            summary = "Create a doctor",
+            description = "Adds a new doctor to the system.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Doctor created successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid doctor details",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    })
+    public ResponseEntity<DoctorResponseDTO> createDoctor(@Valid @RequestBody DoctorRequestDTO request) {
+        DoctorResponseDTO created = doctorService.createDoctor(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 }

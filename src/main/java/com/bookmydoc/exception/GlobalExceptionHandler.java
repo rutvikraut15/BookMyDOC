@@ -57,6 +57,11 @@ public class GlobalExceptionHandler {
                     "Doctor already has an appointment at this time", null);
         }
 
+        if (rootMessage.contains("patients_email_key")) {
+            return buildError(HttpStatus.CONFLICT,
+                    "A patient with this email already exists", null);
+        }
+
         return buildError(HttpStatus.CONFLICT,
                 "Request conflicts with existing data constraints", null);
     }
