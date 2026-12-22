@@ -8,6 +8,6 @@ public class HomeController {
 
     @GetMapping("/")
     public String home() {
-        return "BookMyDOC Backend is Running!";
+        return "BookMyDOC Backend is Running Successfully!";
     }
 }
